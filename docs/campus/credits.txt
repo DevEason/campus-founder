@@ -1,0 +1,787 @@
+Campus Founder / SUSTech 3D campus
+
+Noncommercial classroom adaptation of SUSTech Campus Walk © 2026 SUSTech Campus Walk contributors. https://github.com/sustech-campus/sustech-campus-walk
+Original model and documentation CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/ . Viewer code under Apache 2.0. Changes for this classroom edition: a camera for orbiting buildings, free flight, a café selector, bilingual controls, packaging of nearby model tiles, and integration with the simulator. Independent reconstruction. No university endorsement. Not for navigation.
+
+基于 SUSTech Campus Walk 的非商业课堂改编。调整了模型数据的传输分组、环绕相机、自由飞行、双语界面和模拟器选址联动。模型位置为示意，不代表校方，不用于导航。
+
+
+LICENSE
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+LICENSES/CC-BY-NC-4.0.txt
+
+Attribution-NonCommercial 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+    wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public:
+    wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution-NonCommercial 4.0 International Public
+License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution-NonCommercial 4.0 International Public License ("Public
+License"). To the extent this Public License may be interpreted as a
+contract, You are granted the Licensed Rights in consideration of Your
+acceptance of these terms and conditions, and the Licensor grants You
+such rights in consideration of benefits the Licensor receives from
+making the Licensed Material available under these terms and
+conditions.
+
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. NonCommercial means not primarily intended for or directed towards
+     commercial advantage or monetary compensation. For purposes of
+     this Public License, the exchange of the Licensed Material for
+     other material subject to Copyright and Similar Rights by digital
+     file-sharing or similar means is NonCommercial provided there is
+     no payment of monetary compensation in connection with the
+     exchange.
+
+  j. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  k. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  l. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part, for NonCommercial purposes only; and
+
+            b. produce, reproduce, and Share Adapted Material for
+               NonCommercial purposes only.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties, including when
+          the Licensed Material is used other than for NonCommercial
+          purposes.
+
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database for NonCommercial purposes
+     only;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.
+
+
+ATTRIBUTION.md
+
+# 素材来源与许可
+
+「南科大校园漫游」是独立制作的南方科技大学校园三维重建项目。下列许可各自适用于对应素材，不构成对整个模型、网页代码或学校标识的统一授权。
+
+This is an independent 3D reconstruction of the Southern University of Science and Technology (SUSTech) campus. Each license covers only the material it names. None grants a blanket license for the model, the website code or the university’s marks.
+
+## 原创内容 · Original work
+
+© 2026 SUSTech Campus Walk contributors
+
+本仓库原创的网页代码、脚本和测试采用 [Apache License 2.0](LICENSE)。原创校园模型及其分块、纹理、美术作品、截图和文档采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode.zh-hans)。非商业分享和改编时，请署名、附上许可链接并注明修改。若将网页代码用于商业项目，请逐项确认所用素材的商业使用权限。
+
+The original viewer code, scripts and tests in this repository are licensed under the [Apache License 2.0](LICENSE). The original campus models and their tiles, textures, artwork, screenshots and documentation are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en). When sharing or adapting this material for noncommercial purposes, give credit, link the license and indicate any changes. Commercial projects that reuse the viewer code need separate rights to any restricted assets they include.
+
+建议署名 · Suggested credit
+
+> [SUSTech Campus Walk · 南科大校园漫游](https://github.com/sustech-campus/sustech-campus-walk) © 2026 SUSTech Campus Walk contributors · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+
+请按下文保留适用的第三方署名。
+Retain the applicable third-party credits below.
+
+## 地图与地形 · Maps and terrain
+
+地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。项目使用[校园及周边地图](https://www.openstreetmap.org/#map=16/22.6030/113.9975)和 [Geofabrik 广东数据](https://download.geofabrik.de/asia/china/guangdong.html)，提取建筑轮廓、道路、轨道、水体和用地后，投影到局部米制坐标系。OSM 提取数据、派生地理数据库及据此生成的校外补建地物网格沿用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+
+校内地形结合 [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) 和 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，经重采样、平滑和地坪调整生成。周边山体采用 Mapzen 的 N22E113、N22E114 瓦片。校园相对高差另参考[全景位置记录](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/pano.xml)和[校方场地标高资料](https://gao.sustech.edu.cn/uploads/202202/15103704_32883.pdf#page=5)。模型中的高度与距离仅供场景展示。
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The project uses the campus map and Geofabrik’s Guangdong extract to place building footprints, roads, railways, water and land use areas in a local coordinate system in metres. The OSM extracts, derived database and additional off-campus meshes generated from these data remain under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+Campus terrain combines Copernicus DEM GLO-30 and Mapzen Terrain Tiles, resampled and smoothed to adjust ground levels. The surrounding hills use tiles N22E113 and N22E114. Panorama coordinates and university site elevations helped establish relative heights. Distances and elevations are for visualization only.
+
+按 [Copernicus 署名要求](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)与 [Terrain Tiles 来源说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)保留以下声明。
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+>
+> Terrain Tiles was accessed on 2026-12-13 from [AWS Registry of Open Data](https://registry.opendata.aws/terrain-tiles/). Mapzen. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+## 材质、植被与人物 · Materials, vegetation and people
+
+Blender 模型内嵌的天空环境和下列材质来自 [Poly Haven](https://polyhaven.com/license)，使用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+
+- 天空环境包括 [Kloofendal](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)、[Qwantani 午后](https://polyhaven.com/a/qwantani_late_afternoon_puresky)、[工业区日落](https://polyhaven.com/a/industrial_sunset_02_puresky)和 [Qwantani 暮色](https://polyhaven.com/a/qwantani_dusk_2_puresky)。
+- 建筑和地面采用[花岗岩](https://polyhaven.com/a/granite_tile_02)、[灰泥](https://polyhaven.com/a/grey_plaster)、[混凝土墙](https://polyhaven.com/a/concrete_wall_004)、[混凝土铺装](https://polyhaven.com/a/concrete_pavement)、[沥青](https://polyhaven.com/a/clean_asphalt)及[木材](https://polyhaven.com/a/wood_table_001)。
+- 植被使用[草地](https://polyhaven.com/a/grass_ground)与[柳树皮](https://polyhaven.com/a/bark_willow)材质。
+
+项目通过程序生成树木、草簇、车辆和虚构行人，以及立面、窗灯、草地过渡和街道遮罩。建筑外观参考[学校导览](https://www.sustech.edu.cn/vr.html)、[校园全景](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/)、设计资料和实景照片。模型未将这些参考照片用作贴图。
+
+[Poly Haven](https://polyhaven.com/license) supplies the listed skies and materials under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The project generates trees, grass tufts, vehicles, fictional pedestrians, façades, lit windows, grass transitions and street masks procedurally. The university’s visitor guide, panoramas and site photos informed the geometry. The model uses no reference photos as textures.
+
+## 校园标识与文字 · University marks and lettering
+
+校门、校名石和校巴上可见的校名书法、火炬等标识取自[南方科技大学视觉识别系统](https://www.sustech.edu.cn/zh/school_logo.html)。校巴涂装参考[交通类图样](https://www.sustech.edu.cn/uploads/files/2022/11/11141704_45992.pdf#page=157)。部分楼宇和设施标牌使用 [Noto Sans CJK](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)、[Noto Serif CJK](https://github.com/notofonts/noto-cjk/blob/main/Serif/LICENSE) 和 [DejaVu Sans](https://dejavu-fonts.github.io/License.html) 生成文字轮廓，模型未嵌入字体文件。
+
+学校标识及其他第三方作品的权利归相应权利人所有。本项目不授予单独使用校方标识的权利。公开分发含这些标识的可编辑模型前，需核实授权范围。请勿以本项目名义暗示校方认可或背书。
+
+The campus gate, stone monument and shuttle buses use calligraphy and the torch emblem from the university’s visual identity system. The buses follow its vehicle graphics guidelines. Some signs use outlines from Noto Sans CJK, Noto Serif CJK and DejaVu Sans. The model embeds no font files.
+
+The respective owners retain the rights to university marks and other third-party works. This project grants no right to use the marks separately. Verify permissions before publicly distributing an editable model containing them. Please do not imply university endorsement.
+
+## 网页与地理附件 · Website and geographic data
+
+无人机飞行场景使用 [Three.js r180](https://github.com/mrdoob/three.js/tree/r180)，随站点提供 [MIT 许可全文](public/vendor/three-LICENSE.txt)。机位与飞行画面均由浏览器实时绘制，缩略图来自同一场景。地理附件 `GeoData.zip` 与建模源文件单独保存，含地图源数据、模型差异和使用说明。网页运行不需要下载该附件。
+
+The browser renders all viewpoints in a single real-time scene using Three.js r180. The site includes the [MIT license](public/vendor/three-LICENSE.txt). The separately stored `GeoData.zip` archive includes source map data, notes on changes and usage instructions. It is not needed to run the website.
+
+## 分区参考资料 · Site references
+
+以下资料用于复核空间关系和外观。参考照片、视频、卫星切片和参考模型原件均未随网站分发。
+
+The references below helped check the layout and appearance of individual sites. The website does not distribute the source images, videos, satellite tiles or reference model.
+
+### 体育场外梯与老校区步行环线
+
+路口复核参考[南科大图书馆宣传片](https://media.lib.sustech.edu.cn/index.php?a=show&c=index&catid=36&id=18&m=content)、[校内全景](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/#node155,270,0,90,0)、[校方招标附件](https://biddingoffice.sustech.edu.cn/search/news/id/3122/pid)、[松禾体育场建成照片](https://newshub.sustech.edu.cn/html/202608/47831.html)以及 2020 年的参考模型。
+
+润杨体育馆西看台和分段外梯参考 [URBANUS 项目图集](https://www.gooood.cn/gymnasium-of-south-university-of-science-and-technology-urbanus.htm)。综合训练馆参考校方[运动会影像](https://www.sustech.edu.cn/uploads/files/2026/12/03171357_61530.mp4)和[场边照片](https://www.sustech.edu.cn/uploads/images/2026/12/14105223_78342.jpg)。另参考[行政楼项目图集](https://www.gooood.cn/sustc-by-zhubo-zhongqiao.htm)与南科大校园全景。
+
+### 琳恩图书馆北入口及前广场
+
+建筑几何参考 URBANUS 都市实践的[项目介绍](https://www.gooood.cn/library-of-south-by-urbanus.htm)和 [ArchDaily 建成图集](https://www.archdaily.com/511087/library-of-south-university-of-science-and-technology-of-china-urbanus)。广场位置参考[南科大镜像站校园全景](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/#node151,270,0,90,0)、[校园导览](https://720yun.com/t/e7vkOhpy5fy?scene_id=88047872)、[校方照片](https://sir.sustech.edu.cn/file/upload/2024-10/21/202410211030376313.png)和参考模型。
+
+### 宿舍街面与连廊
+
+使用[钢梯招标资料](https://biddingoffice.sustech.edu.cn/search/news/id/1116/pid)、[湖畔四栋改造资料](https://biddingoffice.sustech.edu.cn/search/news/id/3993/pid)、[二期生活区航拍](https://newshub.sustech.edu.cn/uploads/full/2022/11/251669345652274792.jpg)、[校园导览](https://720yun.com/t/e7vkOhpy5fy?scene_id=57354090)、[镜像站全景](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/)与[欣园宿舍布局](https://mirrors.sustech.edu.cn/site/sustech-online/documents/dormitory-floor-plan/joy-highland-dorm-floor-plan.pdf)核对外梯、楼牌及院落。
+
+另参考[湖畔书院改造附件](https://biddingoffice.sustech.edu.cn/search/news/id/3705/pid)、[湖畔四栋改造资料](https://biddingoffice.sustech.edu.cn/search/news/id/3993/pid)、[二期建设介绍](https://newshub.sustech.edu.cn/html/201703/6374.html)、[总务办公室航拍](https://gao.sustech.edu.cn/uploads/202009/24152949_94772.jpg)、[校方导览](https://www.sustech.edu.cn/vr.html)和[全景镜像](https://mirrors.sustech.edu.cn/site/sustech-pano/202204/#node586,0,0,90,0)。用 2020 年参考模型的分层切片校对院口、桥板和梁下空间。北区参考 Esri World Imagery 和校园航片，树影遮挡处的铺装材质含推估。
+
+参考校方[湖畔改造资料](https://biddingoffice.sustech.edu.cn/search/news/id/3993/pid)、[总务服务手册](https://gao.sustech.edu.cn/uploads/202402/23102308_96430.pdf#page=18)、[新生手册](https://welcome.sustech.edu.cn/uploads/file/HtDPJCNfvXa7i79jBE6j.pdf#page=26)、[二期建设介绍](https://newshub.sustech.edu.cn/html/201909/24817.html)、[官网全景](https://720yun.com/t/e7vkOhpy5fy?scene_id=57354092)和[北区航拍](https://mirrors.sustech.edu.cn/site/sustech-online/img/facility/buildings/liyuan-huiyuann-xinyuan.jpg)。另参考校内全景镜像、参考模型和 Esri World Imagery 判断遮挡关系、步道去向与绿地范围。
+
+
+THIRD_PARTY_NOTICES.md
+
+# Third-party notices · SUSTech Campus Walk
+
+Third-party software, data and artwork retain their own terms. The [Apache License 2.0](LICENSE) covers the original viewer code, scripts and tests. The project's original models, scene tiles, textures, artwork, screenshots and documentation use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en). See [Sources and attribution](ATTRIBUTION.md) for credit instructions, underlying datasets, individual site references and modeling methods.
+
+## Browser software
+
+[Three.js r180](https://github.com/mrdoob/three.js/tree/r180) (0.180.0) · Copyright © 2010-2025 three.js authors · MIT
+
+The site serves a custom ES module built from Three.js. Keep the [full copyright and MIT license](public/vendor/three-LICENSE.txt) with [the bundled module](public/vendor/three.js) when copying or redistributing the site.
+
+## Map and elevation data
+
+**Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)** under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Sources include the [campus boundary](https://www.openstreetmap.org/way/456349157) and [Geofabrik’s Guangdong extract](https://download.geofabrik.de/asia/china/guangdong.html). The scene uses projected, clipped and edited features. The [flight boundary](public/js/boundary.js) extends beyond the mapped campus.
+
+The OSM extracts, derivative geographic database and OSM-derived off-campus meshes retain their ODbL terms. The project’s restrictions on original content do not override those terms. When publicly using a derivative database or a work produced from it, see sections 4.3–4.6 of the ODbL for attribution, sharing and access requirements. The separately maintained geographic archive is named `GeoData.zip`.
+
+The terrain combines resampled [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) with local height adjustments.
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+>
+> Terrain Tiles was accessed on 2026-12-13 from [AWS Registry of Open Data](https://registry.opendata.aws/terrain-tiles/). Mapzen. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+## Skies and materials
+
+The model uses the following [Poly Haven assets](https://polyhaven.com/license) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The web exports contain processed skies and material maps.
+
+| Source assets | Artists |
+| --- | --- |
+| [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), [Qwantani Late Afternoon](https://polyhaven.com/a/qwantani_late_afternoon_puresky), [Qwantani Dusk 2](https://polyhaven.com/a/qwantani_dusk_2_puresky) | Greg Zaal, Jarod Guest |
+| [Industrial Sunset 02](https://polyhaven.com/a/industrial_sunset_02_puresky) | Sergej Majboroda, Jarod Guest |
+| [Granite Tile 02](https://polyhaven.com/a/granite_tile_02), [Concrete Pavement](https://polyhaven.com/a/concrete_pavement), [Grass Ground](https://polyhaven.com/a/grass_ground) | Charlotte Baglioni |
+| [Grey Plaster](https://polyhaven.com/a/grey_plaster) | Rob Tuytel |
+| [Concrete Wall 004](https://polyhaven.com/a/concrete_wall_004) | Charlotte Baglioni, Dario Barresi |
+| [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) | Dimitrios Savva |
+| [Wood Table 001](https://polyhaven.com/a/wood_table_001) | Dimitrios Savva, Rico Cilliers |
+| [Bark Willow](https://polyhaven.com/a/bark_willow) | Dimitrios Savva, Dario Barresi |
+
+The display lookup table in `public/assets/agx.bin` was sampled from Blender’s color-managed output. [Blender’s configuration](https://github.com/blender/blender/blob/v4.0.0/release/datafiles/colormanagement/config.ocio) credits [AgX](https://github.com/sobotka/AgX) to Troy Sobotka, with further development by Zijun Eary Zhou, Mark Faderbauer and Sakari Kapanen.
+
+## Signage and university marks
+
+- The signs use lettering generated from [Noto Sans CJK](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE) (© 2014–2021 Adobe) and [Noto Serif CJK](https://github.com/notofonts/noto-cjk/blob/main/Serif/LICENSE) (© 2017–2023 Adobe), both under the SIL Open Font License 1.1. [DejaVu Sans](https://dejavu-fonts.github.io/License.html) incorporates Bitstream Vera (© 2003 Bitstream, Inc.) and Arev (© 2006 Tavmjong Bah). DejaVu changes are in the public domain. The site ships sign geometry and uses system fonts for its interface. It includes no font files.
+- The gate, stone monument and shuttle buses feature elements of [Southern University of Science and Technology’s visual identity](https://www.sustech.edu.cn/zh/school_logo.html). The university and other rights holders retain their rights to those marks. This independent project grants no permission to reuse them or imply university endorsement.
+
+
+public/vendor/three-LICENSE.txt
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
