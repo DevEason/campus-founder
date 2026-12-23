@@ -44,5 +44,5 @@ $('standard').onclick=()=>pick('standard')
 $('fullDetail').onclick=()=>pick('full')
 if(window.CAMPUS_PACKAGE==='standard')pick('standard')
 else if(level==='standard'||level==='full')pick(level)
-else $('standard').focus({preventScroll:true})
+else {$('choice').hidden=false;$('standard').focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!started){e.preventDefault();exit()}})
