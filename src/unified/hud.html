@@ -1,0 +1,53 @@
+<div id="one">
+ <nav id="tools" aria-label="Guide and resources">
+   <div id="choice" class="free" role="group" aria-label="Game mode">
+    <button id="guide" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.7"/><path d="M8 21h8m-4-4v4"/></svg><span>Guide</span></button>
+    <button id="free" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 6h10c3 0 4 4 4.8 10 .5 3-2.1 4.7-4 2.8L15 16H9l-2.8 2.8c-2 2-4.5.2-4-2.8C3 10 4 6 7 6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.5-2h.1"/></svg><span>Free play</span></button>
+   </div>
+   <button id="more" title="Resources" aria-label="More" aria-expanded="false">•••</button>
+   <span id="steps" hidden>
+    <button id="back" aria-label="Previous" title="Previous (←)">‹</button>
+    <span id="beat">1 / 19</span>
+    <button id="forward" aria-label="Next" title="Next (→)">›</button>
+   </span>
+ </nav>
+ <nav id="papers" hidden>
+  <button id="posterTab" aria-controls="paper" aria-expanded="false"><span>Poster</span><i></i></button>
+  <button id="readTab" aria-controls="board" aria-expanded="false"><span>Page 2</span><i></i></button>
+ </nav>
+ <div id="drop" hidden>
+   <button id="auto"><span>2:00</span><kbd>A</kbd></button>
+   <button id="toQR"><span>QR</span><kbd>K</kbd></button>
+   <button id="poster"><span>Poster</span><kbd>P</kbd></button>
+   <button id="reading"><span>Reading</span><kbd>T</kbd></button>
+   <button id="gallery"><span>Scenes</span><kbd>V</kbd></button>
+   <button id="download"><span>Offline downloads</span><kbd>↓</kbd></button>
+   <button id="tour"><span>3D</span><kbd>C</kbd></button>
+   <button id="full"><span>Full screen</span><kbd>F</kbd></button>
+   <button id="resetGuide"><span>Restart</span><kbd>Home</kbd></button>
+ </div>
+ <button id="timeleft" hidden></button>
+ <section id="hero" aria-hidden="true" hidden><div id="shadow"></div><img id="still" alt="" hidden><canvas id="cartoon" hidden></canvas></section>
+ <section id="proposal" hidden aria-hidden="true"><div id="partner1"><b>Yidan Library</b></div><div id="partner2"><b>Central Canteen</b></div></section>
+ <div id="cue" hidden>
+  <svg id="arrow" aria-hidden="true"><path id="cueshadow"/><path id="cuearrow"/></svg>
+  <div id="hint"><button id="prev" aria-label="Previous">‹</button><strong id="cuetext" aria-live="polite"></strong><button id="next" aria-label="Next">›</button></div>
+  <div id="fans" hidden></div>
+ </div>
+ <aside id="badge" hidden><button id="foldQR" aria-controls="scan" aria-expanded="true" title="Hide QR (K)">▴</button>
+ <button id="scan" title="Enlarge (Q)"><img alt="QR" src="__qr__"><strong>Scan to play</strong></button></aside>
+ <div id="shade" hidden>
+   <div class="sheet" id="board" hidden>__read__
+    <div id="sourceCue"><svg aria-hidden="true" viewBox="0 0 480 190"><path d="M412,193 Q534,67 440,55 m15,-12 -16,12 13,15"/><path d="M412,193 Q534,67 440,55 m15,-12 -16,12 13,15"/></svg><strong>Union Kitchen inspired this test.</strong></div>
+   </div>
+   <div class="sheet" id="paper" hidden><img id="art" alt="Campus Founder poster"></div>
+   <section id="grid" class="light" hidden><h2>Campus Founder</h2><div id="frames"></div></section>
+   <section id="downloads" class="light" hidden>
+    <h2 id="downTitle">Offline campus</h2>
+    <a href="https://github.com/DevEason/campus-founder/releases/latest/download/Campus-Founder-Standard.zip" rel="noopener" target="_blank"><strong id="getStd"></strong><small id="stdSize"></small><b>↓</b></a>
+    <a href="https://github.com/DevEason/campus-founder/releases/latest/download/Campus-Founder-Full.zip" rel="noopener" target="_blank"><strong id="getFull"></strong><small id="fullSize"></small><b>↓</b></a>
+   </section>
+   <button class="close" id="unshade" aria-label="Close">×</button>
+ </div>
+ <div id="zoom" hidden><button id="small" aria-label="Return" class="close">×</button><img id="large" alt="Scan to play" src="__qr__" hidden><a id="qrlink" href="__url__" target="_blank" rel="noopener">Campus Founder</a><img id="enlarged" alt="" hidden></div>
+</div>

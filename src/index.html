@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#103D35">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'; font-src data:; style-src 'unsafe-inline'; frame-src 'self' https://deveason.github.io; media-src data:">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="给你 100 元，能在南科大创立自己的卷饼品牌吗？借厨房、上菜单、换店找回老顾客。三天校园创业模拟。">
+<title>Campus Founder · 南科大创业模拟器</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,main{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html{background:#103d36;color:#123c34;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}
+main{background:#bdd599;user-select:none;-webkit-user-select:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:none;outline:none}
+#field{cursor:grab}
+#field:active{cursor:grabbing}
+#terrain,#actors,#ghost{pointer-events:none}
+#spare{position:absolute;width:1px;height:1px;left:-12px;top:-12px;pointer-events:none}
+#terrain,#actors,#field{contain:strict}
+#safe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#ghost{position:fixed;right:8px;top:51px;width:87px;height:32px;border:1px solid #163b3640;background:#ffffffe3;border-radius:24px;line-height:29px;text-align:center;font-weight:700}
+dialog{color:inherit;background:#fffbed;border:0;border-radius:25px;box-shadow:0 20px 60px #001d2240;width:min(90vw,420px);padding:23px 24px 19px}
+dialog::backdrop{background:#061e2182}
+h2{font-size:21px;margin:0 0 10px;font-weight:800}
+#copy{white-space:pre-wrap;font-size:15px;line-height:1.7;max-height:58dvh;overflow:auto;touch-action:pan-y;overflow-wrap:anywhere}
+#controls{display:flex;gap:10px;margin-top:17px}
+button{appearance:none;cursor:pointer;color:#163c32;background:#ffd24e;font:inherit;font-weight:700;flex:1;border:none;border-radius:14px;padding:10px}
+button:focus-visible{outline:2px solid #0c6757;outline-offset:4px}
+#no{background:#eff1de}
+#fault{position:fixed;inset:0;padding:20vh 8vw;background:#123c34;color:#fffbed}
+#start{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#103d35;color:#fffbed;pointer-events:none;font-family:system-ui,sans-serif}#start strong{font-size:clamp(23px,7vw,44px);line-height:1.15;letter-spacing:-.045em}#start b{color:#ffd44b}#start i{margin:13px auto 14px;width:135px;height:14px;border-radius:3px 3px 9px 9px;background:repeating-linear-gradient(90deg,#fdbc30 0 15px,#fffbed 15px 30px);animation:canopy 1.6s ease-in-out infinite}#start small{font-size:13px;color:#dcf1e3}@keyframes canopy{50%{background-position-x:30px}}@media(prefers-reduced-motion:reduce){#start i{animation:none}}#fault:not([hidden])~#start{display:none}</style>
+</head>
+<body>
+<main aria-label="Campus Founder 南科大创业模拟器">
+<canvas id="spare" width="1" height="1" aria-hidden="true"></canvas>
+<canvas id="terrain" aria-hidden="true"></canvas>
+<canvas id="actors" aria-hidden="true"></canvas>
+<canvas id="field" tabindex="0" aria-label="拖动招牌选址，双指或滚轮缩放。按空格键开卖，按问号查看快捷键。"></canvas>
+<div id="safe"></div><div id="ghost" hidden>···　│　◎</div>
+</main>
+<dialog id="modal" aria-labelledby="heading"><h2 id="heading"></h2><div id="copy"></div>
+<div id="controls"><button id="no" hidden>取消</button><button id="yes" type="button" autofocus>知道了</button></div>
+</dialog>
+<div id="fault" role="alert" hidden></div>
+<div id="start" aria-hidden="true"><strong>Campus <b>Founder</b></strong><i></i><small>南科大校园创业模拟器 · SUSTech</small></div>
+<noscript><style>#start{display:none}</style>请使用支持 JavaScript 的浏览器打开。</noscript>
+<script>(()=>{const RESOURCES=/*resources*/, NOTICES=/*notices*/;
+/*studio*/
+})();</script>
+<script>requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById("start").remove()})})</script></body></html>

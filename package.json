@@ -1,0 +1,8 @@
+{
+ "name":"campus-founder",
+ "private":true,
+ "version":"1.0.0",
+ "description":"Bilingual student startup simulator and campus flight. Noncommercial classroom use.",
+ "scripts":{"build":"node build.mjs && node src/campus/bundle.mjs","serve":"node server.cjs","package":"python distribute.py"},
+ "devDependencies":{"esbuild":"0.28.2","three":"0.180.0"}
+}
