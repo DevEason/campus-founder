@@ -1,4 +1,5 @@
 'use strict'
+const {shortcuts}=require('../shortcuts.js')
 const {by,fmt}=require('../wx/miniprogram/lib/game')
 const {anchor,idLabel,sprite}=require('../wx/miniprogram/lib/counter')
 const {siteName}=require('../wx/miniprogram/lib/i18n')
@@ -16,6 +17,13 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
  let preferQR=null,folded=false,qrUsed=false,toRead=false,elapsed=0,ticked=0
  let art=null,waiting=false,failed=false,artKey='',heroAt=null,arrows='',lastPrompt='',blocked=false
  const history=[]
+ let wasRunning=false
+ const keys=shortcuts({
+   english:()=>s.en,context:()=>enabled?'guide':'play',
+   enter(){setDrop(false);release();wasRunning=s.running;if(wasRunning)s.pause()},
+   leave(){if(wasRunning)resumeMap();wasRunning=false},
+   details(){if(timed)paused=true;action.call(s,'info')}
+ })
  function dirty(){s.first=true;s.hudKey=null;lastPrompt='';arrows='';artKey=''}
  const wide=()=>s.layout.wide&&s.layout.w>=900&&s.layout.h>=510
  const mark=(cmd)=>{guideAct++;try{return cmd()}finally{guideAct--}}
@@ -72,7 +80,11 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
   hide('steps',!enabled);hide('timeleft',!timed);hide('cue',!enabled||!!(ui||zoom||s.lens||s.picker))
   put($('beat'),adaptive?text('Live','实操'):(beat+1)+' / 19')
   $('back').disabled=$('prev').disabled=!history.length
+  const keyName=text('Keyboard shortcuts (?)','快捷键说明 (?)')
+  $('mapKeys').title=keyName
+  $('mapKeys').setAttribute('aria-label',keyName)
   const labels={
+   shortcuts:text('Keyboard shortcuts','快捷键说明'),
    auto:timed?paused?text('Resume','继续放映'):text('Pause','暂停放映'):text('2-minute pitch','两分钟放映'),
    toQR:preferQR??(enabled&&wide())?text('Hide QR','收起二维码'):text('Show QR','展开二维码'),
    poster:text('Poster','海报'),reading:text('Reading','阅读材料'),gallery:text('Scenes','场景回看'),
@@ -161,6 +173,7 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
    Object.assign(a.style,{left:area.x+'px',top:area.y+'px',width:area.w+'px',height:area.h+'px'})
    if(a.tagName==='A'){a.href=area.url;a.target='_blank';a.rel='noopener'}
    else if(area.qr)a.onclick=()=>enlarge('large')
+   else if(area.url.endsWith('#shortcuts'))a.onclick=()=>keys.show('guide')
    else if(area.url.endsWith('#scenes'))a.onclick=()=>panel('grid')
    else if(area.url.endsWith('#campus'))a.onclick=()=>{closeSheet();openCamera()}
    else a.onclick=closeSheet
@@ -316,6 +329,7 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
    initLayout();dirty()
  }
  s.action=function(key){
+   if(key==='info'&&!s.lens&&!s.picker)return keys.show()
    if(!guideAct&&['lang','camera','picker','info'].includes(key)&&timed&&key!=='lang')paused=true
    if(!guideAct&&enabled&&/^(?:moveCafe|demoSonghe|go|walkins|notify|skip|silent|replay|terms:|slot:|kit:|site:|pick:|flip)/.test(key))keep()
    const result=action.call(s,key)
@@ -510,6 +524,7 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
   else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)?.call(document.documentElement)?.catch?.(()=>{})
  }
  const handlers={
+  shortcuts:()=>keys.show(),mapKeys:()=>keys.show(),
   guide:()=>hints(true),free:()=>hints(false),posterTab:()=>panel('paper'),readTab:()=>panel('board'),download:()=>panel('downloads'),back:previous,prev:previous,next,forward:next,
   auto:automatic,timeleft:automatic,scan:()=>enlarge('large'),foldQR:toggleQR,toQR:toggleQR,
   poster:()=>panel('paper'),gallery:()=>panel('grid'),reading:()=>panel('board'),
@@ -523,10 +538,11 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
  document.addEventListener('pointerdown',e=>{if(!$('drop').hidden&&!e.target.closest('#tools,#drop'))setDrop(false)},true)
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){if(timed)paused=true;return}
-   if(ui||zoom)s.pause()
+   if(ui||zoom||keys.open)s.pause()
  })
  function hotkeys(e){
    if(modal.open||touches.size||s.picker||s.lens||e.altKey||e.metaKey||e.ctrlKey)return
+   if(keys.handle(e))return
    const k=e.key.toLowerCase()
    const cancel=()=>{e.stopImmediatePropagation();e.preventDefault()}
    if(k==='escape'&&!$('drop').hidden){setDrop(false);cancel();return}
@@ -563,14 +579,15 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
    window.studio.goTo=jump
  }
  const hash=location.hash
- if(hash==='#scenes')panel('grid')
+ if(hash==='#shortcuts')keys.show('guide')
+ else if(hash==='#scenes')panel('grid')
  else if(hash==='#guide')hints(true)
  else if(hash==='#campus')setTimeout(openCamera,150)
  else if(hash==='#reading')panel('board')
  else if(hash==='#poster')panel('paper')
  else if(hash==='#auto')automatic()
  else if(hash.startsWith('#scene-'))jump(Number(hash.slice(7))||0)
- if(/^#(guide|scenes|campus|poster|reading|auto|scene-\d+)$/.test(hash)){
+ if(/^#(guide|scenes|shortcuts|campus|poster|reading|auto|scene-\d+)$/.test(hash)){
    try{window.history.replaceState(null,'',location.pathname+location.search)}catch{}
  }
 }

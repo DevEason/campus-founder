@@ -19,5 +19,5 @@ await build({...common,entryPoints:['src/walk/public/js/decode-worker.js'],outfi
 await build({...common,entryPoints:['src/campus/boot.js'],outfile:dest+'boot.js'})
 const photos=Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('src/art/photos.json','utf8'))).map(([k,v])=>[path.basename(k,'.jpg'),'../'+v]))
 const config='window.POSTCARD='+JSON.stringify(photos)+';window.CAMPUS_PACKAGE="web";'
-const page=fs.readFileSync('src/campus/view.html','utf8').replace(/^\uFEFF/,'').replace('/*CONFIG*/',()=>config).replace('/*BOOT*/',()=>fs.readFileSync(dest+'boot.js','utf8')).replace('/*QUALITY*/',()=>fs.readFileSync('src/campus/quality.css','utf8').replace(/^\uFEFF/,''))
+const page=fs.readFileSync('src/campus/view.html','utf8').replace(/^\uFEFF/,'').replace('/*CONFIG*/',()=>config).replace('/*BOOT*/',()=>fs.readFileSync(dest+'boot.js','utf8')).replace('/*QUALITY*/',()=>fs.readFileSync('src/shortcuts.css','utf8')+'\n'+fs.readFileSync('src/campus/quality.css','utf8').replace(/^\uFEFF/,''))
 fs.writeFileSync('docs/campus/index.html',page)

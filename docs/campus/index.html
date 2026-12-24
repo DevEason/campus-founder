@@ -48,6 +48,65 @@ article button{color:var(--b);display:block;width:100%;margin-top:12px}#close{ba
  #mode button{padding:0 12px} #go{padding:0 11px}
 }
 @media(max-height:508px){#move,#elev{bottom:74px}#head{top:7px}#numbers{top:56px}#dock{bottom:30px}#hint{bottom:87px;max-width:58vw}body.fly #hint{top:73px}}
+#keyGuide{
+ --ink:#103d35;--accent:#ffd653;
+ width:min(548px,calc(100vw - 26px));max-width:none;max-height:calc(100dvh - 28px);
+ margin:auto;padding:20px 23px 16px;
+ color:var(--ink);background:#fffdf5;border:0;border-radius:23px;
+ box-shadow:0 18px 75px #001d2666;box-sizing:border-box;
+ font:600 15px/1.31 system-ui,'Segoe UI','Microsoft YaHei',sans-serif;
+ text-align:left;user-select:none;overflow:hidden;overscroll-behavior:contain
+}
+#keyGuide:not([open]){display:none}
+#keyGuide[open]{display:flex;flex-direction:column}
+#keyGuide::backdrop{background:#071f1fd1}
+#keyGuide .keyTop,#keyGuide footer,#keyGuide #keyRows>div{display:flex;justify-content:space-between;align-items:center}
+#keyGuide .keyTop,#keyGuide nav,#keyGuide footer{flex-shrink:0}
+#keyGuide .keyTop{gap:12px}
+#keyGuide h2{margin:0;font:750 25px/1.2 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);letter-spacing:-.45px}
+#keyGuide button{display:inline-flex;align-items:center;justify-content:center;box-shadow:none;background:transparent;color:var(--ink);font:inherit;padding:0;margin:0;cursor:pointer;min-height:0;flex:none;border:0;touch-action:manipulation}
+#keyGuide button:focus-visible{outline:2px solid #126c5a;outline-offset:2px}
+#keyGuide #keyClose{border-radius:50%;height:34px;width:34px;background:#e4ede3;font:400 25px/1.1 Arial;outline-offset:2px}
+#keyGuide #keyClose:hover{background:var(--accent)}
+#keyGuide #keyGroup{display:grid;grid-template-columns:1fr 1fr 1fr;background:#e8eee6;border-radius:14px;padding:4px;margin:17px 0 4px;gap:3px}
+#keyGuide #keyGroup button{font-size:14px;line-height:1.2;border-radius:11px;padding:10px 2px;font-weight:700;white-space:nowrap}
+#keyGuide #keyGroup button[aria-pressed=true]{color:#fffdf5;background:var(--ink);box-shadow:0 2px 4px #103d3521}
+#keyGuide #keyGroup button:not([aria-pressed=true]):hover{background:#fffdf5}
+#keyGuide #keyTip{margin:9px 0 10px;color:#426459;font:500 14px/1.38 system-ui,'Microsoft YaHei',sans-serif}
+#keyGuide #keyPage{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;scrollbar-width:thin;scrollbar-color:#9eb5aa transparent}
+#keyGuide #keyPage *{touch-action:pan-y}
+#keyGuide #keyRows{margin:0}
+#keyGuide #keyRows>div{gap:10px;padding:7px 1px 8px;border-top:1px solid #dbe6da}
+#keyGuide dt{margin:0;line-height:1.2}
+#keyGuide dd,#keyGuide dd b{margin:0;display:flex;gap:5px;align-items:center;flex-shrink:0}
+#keyGuide dd span{font-size:12px;color:#547267;font-weight:500}
+#keyGuide kbd{display:inline-flex;align-items:center;justify-content:center;min-width:33px;height:27px;padding:0 8px;border:1px solid #cddece;border-radius:7px;background:#f3f7f1;box-shadow:0 2px 0 #c5d7cb;color:#0a463a;font:700 14px system-ui,'Microsoft YaHei',sans-serif;white-space:nowrap}
+#keyGuide [data-view=guide]:focus-visible{outline-color:#197965}
+#keyGuide footer{margin-top:6px;padding-top:12px;border-top:1px solid #dbe6da;font-size:13px;gap:12px}
+#keyGuide #keyAbout{border-radius:7px;color:#116c55;text-decoration:underline;text-underline-offset:3px;padding:4px 0;font-weight:700}
+#keyGuide #keyExit{font-weight:500;color:#4c6d62;text-align:right}
+#keyGuide[data-context=flight] #keyRows .alternates dt{max-width:160px}
+@media(max-width:575px){
+ #keyGuide{padding:16px 16px 12px;font-size:14px}
+ #keyGuide h2{font-size:21px}
+ #keyGuide #keyTip,#keyGuide #keyGroup button{font-size:13px}
+ #keyGuide #keyRows .alternates{flex-wrap:wrap}
+ #keyGuide[data-context=flight] #keyRows .alternates dt{max-width:none}
+ #keyGuide kbd{min-width:26px;padding:0 6px;font-size:13px}
+ #keyGuide dd,#keyGuide dd b{gap:4px}
+ #keyGuide #keyRows>div{gap:8px;padding-block:8px}
+ #keyGuide #keyGroup{margin-top:14px}
+ #keyGuide footer{font-size:12px}
+}
+@media(max-height:630px){
+ #keyGuide{padding-block:11px 9px;max-height:calc(100dvh - 16px)}
+ #keyGuide #keyGroup{margin:8px 0 2px}
+ #keyGuide #keyGroup button{padding-block:7px}
+ #keyGuide #keyRows>div{padding-block:5px 6px}
+ #keyGuide #keyTip{margin-block:6px}
+ #keyGuide footer{margin-top:3px;padding-top:6px}
+}
+
 #initial {pointer-events:auto;background:#133d34}
 #initial img{filter:brightness(.81)}
 #choice{position:absolute;inset:0;display:grid;place-content:center;padding:18px;background:linear-gradient(180deg,#071f2640,#06201c70);z-index:4}
@@ -115,6 +174,6 @@ article button{color:var(--b);display:block;width:100%;margin-top:12px}#close{ba
 <div id="credits"><a href="https://github.com/sustech-campus/sustech-campus-walk" target="_blank" rel="noopener">SUSTech Campus Walk © 2026 contributors</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · <a id="details" href="credits.txt" target="_blank" rel="noopener">Credits</a></div>
 <div id="info" hidden><article><h2>SUSTech Campus Walk</h2><p id="how"></p><p id="license"></p><a href="credits.txt" target="_blank" rel="noopener" id="sources">Sources &amp; licenses</a><button id="forecast"></button><button id="close"></button></article></div>
 <script>window.POSTCARD={"business":".././views/business.a8596c27e.jpg","canteen":".././views/canteen.23a27596c.jpg","engineering":".././views/engineering.3eb00cd9c.jpg","innovation":".././views/innovation.381e001aa.jpg","lakeside":".././views/lakeside.c51f1552b.jpg","liyuan":".././views/liyuan.fcd4f4c95.jpg","lynn":".././views/lynn.48c70fa27.jpg","stadium":".././views/stadium.bc0289401.jpg","teaching":".././views/teaching.e57cc2918.jpg","xinyuan":".././views/xinyuan.adb659c85.jpg","yidan":".././views/yidan.98c295c86.jpg"};window.CAMPUS_PACKAGE="web";</script><script type="module">/*! Classroom adaptation. SUSTech Campus Walk contributors, 2026. Viewer Apache 2.0. Modified for Campus Founder: building orbit, controls, game integration and tile streaming. See ../credits.txt. */
-var t=e=>document.getElementById(e),s=new URLSearchParams(location.search),u=s.get("lang")==="en",n=(e,o)=>u?o:e,f=window.parent!==window,p=e=>{f&&parent.postMessage({product:"campus-walk",action:e},"*")},c=()=>{f?p("close"):location.assign(new URL("../",location.href))};document.documentElement.lang=u?"en":"zh-CN";var r=window.POSTCARD;t("cover").src=r[s.get("site")]||r.yidan;t("pickTitle").textContent=n("选择校园清晰度","Choose campus detail");t("stdTitle").textContent=n("普通清晰度","Standard");t("fullTitle").textContent=n("完整清晰度","Full detail");t("stdMsg").textContent=n("真实校园模型，优先流畅飞行","Real campus geometry, smoother flight");t("fullMsg").textContent=n("近景立面、植被与材质按需载入","Stream detailed façades, foliage and textures");t("stdBytes").textContent=n("约 13 MB","≈ 13 MB");t("fullBytes").textContent=n("全量 153 MB","153 MB total");t("cancelPick").textContent=n("返回","Back");t("cancelPick").onclick=c;t("progress").textContent=n("正在载入三维校园","Loading 3D campus");t("details").textContent=n("素材与许可","Credits");t("exit").onclick=c;var d=s.get("quality"),l=!1;function a(e){if(l)return;l=!0,window.CAMPUS_TIER=e,t("choice").hidden=!0,t("loading").hidden=!1,t("head").hidden=!1;for(let i of t("head").children)i.id!=="exit"&&(i.hidden=!0);document.documentElement.dataset.tier=e;let o=document.createElement("script");o.type="module",o.src="./js/walk.js?v=cf101",o.onerror=()=>{t("progress").textContent=n("载入失败，点此重试","Could not load. Tap to retry."),t("percentage").textContent="",t("loading").onclick=()=>location.reload()},document.head.appendChild(o)}p("options");t("standard").onclick=()=>a("standard");t("fullDetail").onclick=()=>a("full");window.CAMPUS_PACKAGE==="standard"?a("standard"):d==="standard"||d==="full"?a(d):(t("choice").hidden=!1,t("standard").focus({preventScroll:!0}));addEventListener("keydown",e=>{e.key==="Escape"&&!l&&(e.preventDefault(),c())});
+var t=e=>document.getElementById(e),s=new URLSearchParams(location.search),u=s.get("lang")==="en",n=(e,o)=>u?o:e,f=window.parent!==window,p=e=>{f&&parent.postMessage({product:"campus-walk",action:e},"*")},c=()=>{f?p("close"):location.assign(new URL("../",location.href))};document.documentElement.lang=u?"en":"zh-CN";var r=window.POSTCARD;t("cover").src=r[s.get("site")]||r.yidan;t("pickTitle").textContent=n("选择校园清晰度","Choose campus detail");t("stdTitle").textContent=n("普通清晰度","Standard");t("fullTitle").textContent=n("完整清晰度","Full detail");t("stdMsg").textContent=n("真实校园模型，优先流畅飞行","Real campus geometry, smoother flight");t("fullMsg").textContent=n("近景立面、植被与材质按需载入","Stream detailed façades, foliage and textures");t("stdBytes").textContent=n("约 13 MB","≈ 13 MB");t("fullBytes").textContent=n("全量 153 MB","153 MB total");t("cancelPick").textContent=n("返回","Back");t("cancelPick").onclick=c;t("progress").textContent=n("正在载入三维校园","Loading 3D campus");t("details").textContent=n("素材与许可","Credits");t("exit").onclick=c;var d=s.get("quality"),l=!1;function a(e){if(l)return;l=!0,window.CAMPUS_TIER=e,t("choice").hidden=!0,t("loading").hidden=!1,t("head").hidden=!1;for(let i of t("head").children)i.id!=="exit"&&(i.hidden=!0);document.documentElement.dataset.tier=e;let o=document.createElement("script");o.type="module",o.src="./js/walk.js?v=cf102",o.onerror=()=>{t("progress").textContent=n("载入失败，点此重试","Could not load. Tap to retry."),t("percentage").textContent="",t("loading").onclick=()=>location.reload()},document.head.appendChild(o)}p("options");t("standard").onclick=()=>a("standard");t("fullDetail").onclick=()=>a("full");window.CAMPUS_PACKAGE==="standard"?a("standard"):d==="standard"||d==="full"?a(d):(t("choice").hidden=!1,t("standard").focus({preventScroll:!0}));addEventListener("keydown",e=>{e.key==="Escape"&&!l&&(e.preventDefault(),c())});
 </script>
 </body></html>

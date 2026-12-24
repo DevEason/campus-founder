@@ -1,5 +1,6 @@
 // SUSTech Campus Walk, © 2026 contributors. Apache-2.0 viewer modules.
 // Classroom adaption by Campus Founder. Model under CC BY-NC 4.0, see credits.txt.
+import {shortcuts} from '../shortcuts.js'
 import {Drone,clamp,viewPose,viewFov,flightKeys} from '../walk/public/js/drone.js'
 import {openScene} from '../walk/public/js/airspace.js'
 import {t} from '../walk/public/js/locale.js'
@@ -76,7 +77,7 @@ function tip(str){
  set('hint',str);show('hint',true);hidehint=setTimeout(()=>show('hint',false),4300)
 }
 function intro(){
- tip(mode==='orbit'?title('拖动环绕建筑，双指或滚轮缩放','Drag to orbit. Pinch or scroll to zoom.'):matchMedia('(pointer:coarse)').matches?title('摇杆移动，右侧升降，拖动转向','Move with the stick, use arrows for height, drag to turn.'):title('WASD 或方向键移动，Enter 上升，Shift 下降','WASD or arrows to fly. Enter to climb, Shift to descend.'))
+ tip(mode==='orbit'?title('拖动环绕建筑，双指或滚轮缩放','Drag to orbit. Pinch or scroll to zoom.'):matchMedia('(pointer:coarse)').matches?title('摇杆移动，右侧升降，拖动转向','Move with the stick, use arrows for height, drag to turn.'):title('WASD 或方向键移动，Enter 上升，Shift 下降，? 查看快捷键','WASD or arrows to fly. Enter to climb, Shift to descend. Press ? for shortcuts.'))
 }
 function queue(){
  if(!scheduled&&!paused){scheduled=true;requestAnimationFrame(render)}
@@ -174,9 +175,25 @@ for(const id of ['up','down']){
   $(id).setPointerCapture(e.pointerId);rig.lift=d;queue()}
  $(id).onpointerup=$(id).onpointercancel=$(id).onlostpointercapture=()=>{rig.lift=0;queue()}
 }
+// Typing ? can begin with the same Shift press used to descend.
+let chordStart=null
+const keys=shortcuts({
+ english:()=>en,context:()=>'flight',
+ enter(){halt();show('hint',false)},
+ leave(){focus();queue()},
+ details(){show('info',true)}
+})
+$('help').title=title('快捷键说明 (?)','Keyboard shortcuts (?)')
+$('help').setAttribute('aria-label',$('help').title)
+$('help').setAttribute('aria-keyshortcuts','F1 /')
 function halt(){contact=null;rig.clear();pointer.clear();stopStick()}
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(!keys.open && (e.key==='?'||e.key==='？') && chordStart && performance.now()-chordStart.at<700){
+   mode=chordStart.mode;rig.reset(chordStart.pose);ui();queue()
+ }
+ if(!e.repeat)chordStart=null
+ if(ready&&$('info').hidden&&$('initial').hidden&&keys.handle(e))return
  if(e.key==='Escape'){
   if(!$('info').hidden){$('close').click();return}
   if(!$('initial').hidden&&ready){hideChooser();return}
@@ -191,12 +208,16 @@ window.addEventListener('keydown',e=>{
  if(e.key==='+'||e.key==='='){zoom(.85);return}
  if(e.key==='-'){zoom(1.16);return}
  if(!flightKeys.has(e.code))return
+ if(!e.repeat && (e.code==='ShiftLeft'||e.code==='ShiftRight') && !rig.keys.size && !pointer.size){
+   chordStart={at:performance.now(),mode,pose:rig.pose}
+ }
  e.preventDefault()
  fly();focus()
  rig.keys.add(e.code)
  show('hint',false);queue()
 })
 window.addEventListener('keyup',e=>{
+ if(!e.shiftKey)chordStart=null
  rig.keys.delete(e.code)
  if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!rig.pressed('ShiftLeft','ShiftRight','KeyQ','KeyF','PageDown','KeyC')&&rig.lift>=0)rig.vy=Math.max(0,rig.vy)
  if((e.code==='Enter'||e.code==='NumpadEnter')&&!rig.pressed('Enter','NumpadEnter','KeyE','Space','PageUp','KeyR')&&rig.lift<=0)rig.vy=Math.min(0,rig.vy)
@@ -209,7 +230,7 @@ $('sun').onclick=()=>{light=(light+1)%5;rig.light=light;ui();queue()}
 $('fix').onclick=()=>go(current)
 $('orbit').onclick=()=>go(current)
 $('fly').onclick=()=>{fly();focus()}
-$('help').onclick=()=>{halt();show('info',true)}
+$('help').onclick=()=>keys.show()
 $('close').onclick=()=>{show('info',false);focus()}
 $('exit').onclick=()=>quit()
 $('go').onclick=()=>quit('place')

@@ -11,7 +11,7 @@ const modelJS=(await build({...options,stdin:{contents:'import {theatre} from ".
 const html=read('src/unified/hud.html').replace('__read__',read('src/unified/evidence.html')).replace('__url__',root)
  .replaceAll('__qr__',inline(bytes('qr.png'),'image/png'))
  .replace('<div id="shadow"></div>', '<div id="stand"><div id="shadow"></div>').replace('<canvas id="cartoon" hidden></canvas>','<canvas id="cartoon" hidden></canvas></div>')
-const css=read('src/unified/theme.css').replace('__fred__',font('fredoka')).replace('__dm__',font('dm-sans'))
+const css=read('src/shortcuts.css')+'\n'+read('src/unified/theme.css').replace('__fred__',font('fredoka')).replace('__dm__',font('dm-sans'))
 const hooks=read('src/stage/camera-hook.js').replace('__ROOT__',root)
 const bridge=read('src/preview/studio.js').replace("syncLocale(getStorageSync('campus.founder.lang'))","syncLocale(getStorageSync('campus.founder.lang')||(innerWidth>=1000&&innerWidth>innerHeight?'en':'zh'))")
  .replace(" live=true\n", " live=true\n"+hooks+"\nrequire('../unified/guide.js').connect(page._engine,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touches,assets:GUIDE_ASSETS})\n")

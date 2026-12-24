@@ -202,3 +202,7 @@
 @media(max-width:1139px){#one #guide:before{display:none}}
 @media(max-width:570px){#one #hint{max-width:calc(100vw - 18px)}}
 @media(min-width:1110px) and (max-width:1139px){#one #tools{left:97px}}
+#one #mapKeys{position:fixed;z-index:12;top:calc(var(--head) - 1px);right:7px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#fffbed;background:radial-gradient(circle,#28594f 0 15px,transparent 16px);font:700 18px/1 Arial}
+#one #mapKeys:hover,#one #mapKeys:focus-visible{color:#103d35;background:radial-gradient(circle,#ffd44b 0 16px,transparent 17px)}
+#one.dimmed #mapKeys{display:none}
+#one #shortcuts kbd{background:#e4ede3;border-radius:6px;width:24px;line-height:24px;text-align:center;font-size:15px}

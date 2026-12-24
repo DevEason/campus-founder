@@ -1,0 +1,58 @@
+#keyGuide{
+ --ink:#103d35;--accent:#ffd653;
+ width:min(548px,calc(100vw - 26px));max-width:none;max-height:calc(100dvh - 28px);
+ margin:auto;padding:20px 23px 16px;
+ color:var(--ink);background:#fffdf5;border:0;border-radius:23px;
+ box-shadow:0 18px 75px #001d2666;box-sizing:border-box;
+ font:600 15px/1.31 system-ui,'Segoe UI','Microsoft YaHei',sans-serif;
+ text-align:left;user-select:none;overflow:hidden;overscroll-behavior:contain
+}
+#keyGuide:not([open]){display:none}
+#keyGuide[open]{display:flex;flex-direction:column}
+#keyGuide::backdrop{background:#071f1fd1}
+#keyGuide .keyTop,#keyGuide footer,#keyGuide #keyRows>div{display:flex;justify-content:space-between;align-items:center}
+#keyGuide .keyTop,#keyGuide nav,#keyGuide footer{flex-shrink:0}
+#keyGuide .keyTop{gap:12px}
+#keyGuide h2{margin:0;font:750 25px/1.2 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);letter-spacing:-.45px}
+#keyGuide button{display:inline-flex;align-items:center;justify-content:center;box-shadow:none;background:transparent;color:var(--ink);font:inherit;padding:0;margin:0;cursor:pointer;min-height:0;flex:none;border:0;touch-action:manipulation}
+#keyGuide button:focus-visible{outline:2px solid #126c5a;outline-offset:2px}
+#keyGuide #keyClose{border-radius:50%;height:34px;width:34px;background:#e4ede3;font:400 25px/1.1 Arial;outline-offset:2px}
+#keyGuide #keyClose:hover{background:var(--accent)}
+#keyGuide #keyGroup{display:grid;grid-template-columns:1fr 1fr 1fr;background:#e8eee6;border-radius:14px;padding:4px;margin:17px 0 4px;gap:3px}
+#keyGuide #keyGroup button{font-size:14px;line-height:1.2;border-radius:11px;padding:10px 2px;font-weight:700;white-space:nowrap}
+#keyGuide #keyGroup button[aria-pressed=true]{color:#fffdf5;background:var(--ink);box-shadow:0 2px 4px #103d3521}
+#keyGuide #keyGroup button:not([aria-pressed=true]):hover{background:#fffdf5}
+#keyGuide #keyTip{margin:9px 0 10px;color:#426459;font:500 14px/1.38 system-ui,'Microsoft YaHei',sans-serif}
+#keyGuide #keyPage{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;scrollbar-width:thin;scrollbar-color:#9eb5aa transparent}
+#keyGuide #keyPage *{touch-action:pan-y}
+#keyGuide #keyRows{margin:0}
+#keyGuide #keyRows>div{gap:10px;padding:7px 1px 8px;border-top:1px solid #dbe6da}
+#keyGuide dt{margin:0;line-height:1.2}
+#keyGuide dd,#keyGuide dd b{margin:0;display:flex;gap:5px;align-items:center;flex-shrink:0}
+#keyGuide dd span{font-size:12px;color:#547267;font-weight:500}
+#keyGuide kbd{display:inline-flex;align-items:center;justify-content:center;min-width:33px;height:27px;padding:0 8px;border:1px solid #cddece;border-radius:7px;background:#f3f7f1;box-shadow:0 2px 0 #c5d7cb;color:#0a463a;font:700 14px system-ui,'Microsoft YaHei',sans-serif;white-space:nowrap}
+#keyGuide [data-view=guide]:focus-visible{outline-color:#197965}
+#keyGuide footer{margin-top:6px;padding-top:12px;border-top:1px solid #dbe6da;font-size:13px;gap:12px}
+#keyGuide #keyAbout{border-radius:7px;color:#116c55;text-decoration:underline;text-underline-offset:3px;padding:4px 0;font-weight:700}
+#keyGuide #keyExit{font-weight:500;color:#4c6d62;text-align:right}
+#keyGuide[data-context=flight] #keyRows .alternates dt{max-width:160px}
+@media(max-width:575px){
+ #keyGuide{padding:16px 16px 12px;font-size:14px}
+ #keyGuide h2{font-size:21px}
+ #keyGuide #keyTip,#keyGuide #keyGroup button{font-size:13px}
+ #keyGuide #keyRows .alternates{flex-wrap:wrap}
+ #keyGuide[data-context=flight] #keyRows .alternates dt{max-width:none}
+ #keyGuide kbd{min-width:26px;padding:0 6px;font-size:13px}
+ #keyGuide dd,#keyGuide dd b{gap:4px}
+ #keyGuide #keyRows>div{gap:8px;padding-block:8px}
+ #keyGuide #keyGroup{margin-top:14px}
+ #keyGuide footer{font-size:12px}
+}
+@media(max-height:630px){
+ #keyGuide{padding-block:11px 9px;max-height:calc(100dvh - 16px)}
+ #keyGuide #keyGroup{margin:8px 0 2px}
+ #keyGuide #keyGroup button{padding-block:7px}
+ #keyGuide #keyRows>div{padding-block:5px 6px}
+ #keyGuide #keyTip{margin-block:6px}
+ #keyGuide footer{margin-top:3px;padding-top:6px}
+}

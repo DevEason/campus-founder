@@ -35,12 +35,12 @@ message="""Campus Founder · 南科大校园创业模拟器
 先解压整个文件夹。Windows 双击 Start-Windows.cmd。Mac 或 Linux 进入文件夹，在终端运行 sh Start.sh。
 需要已安装 Node.js 或 Python 3。保留启动窗口，关闭窗口或按 Ctrl+C 退出。浏览器打不开时，用启动窗口里的本机地址访问。
 解压包内的运行器只在本机提供静态文件，不需要账号或互联网。请通过启动器打开，直接双击 docs 下的网页会导致浏览器拦截三维模型。
-引导与自由游玩共用一局。引导中点“海报”或“第二页”展开，再点一次收起。H 开关引导，方向键推进，K 收起二维码，Q 放大。
+点击右上角的问号或按 ?、/、F1 打开快捷键说明，Esc 收起。引导与自由游玩共用一局。引导中点“海报”或“第二页”展开，再点一次收起。H 开关引导，方向键推进，K 收起二维码，Q 放大。
 点相机游览校园。WASD 或方向键移动，Enter 上升，Shift 下降。滑杆可调到 6–120 米/秒。手机用摇杆、升降和滑杆。
 模型和许可证见 docs/campus/credits.txt。地图和第三方许可见 licenses。所有交易和客流均为模拟，不代表学校或真实店铺。
 线上入口 https://deveason.github.io/campus-founder/
 
-Extract the entire archive. Run Start-Windows.cmd on Windows, or run sh Start.sh on macOS or Linux. Requires Node.js or Python 3. Keep the local server running. No additional packages or internet access required to play. Use the camera to visit the 3D campus. WASD or arrows to move. Enter to climb, Shift to descend.
+Extract the entire archive. Run Start-Windows.cmd on Windows, or run sh Start.sh on macOS or Linux. Requires Node.js or Python 3. Keep the local server running. No additional packages or internet access required to play. Press ? or / for the controls in each scene. Esc closes the panel. Use the camera to visit the 3D campus. WASD or arrows to move. Enter to climb, Shift to descend.
 """
 def build(level):
     title='Campus-Founder-'+level
