@@ -68,7 +68,7 @@ function ui(){
  set('up',mode==='fly'?'↑':'+');set('down',mode==='fly'?'↓':'−')
  $('fix').title=title('重置视角','Reset view')
  $('exit').title=linked?title('返回经营','Back to game'):title('打开游戏','Open game')
- set('how',title('拖动画面环绕或转向，滚轮或双指缩放。WASD 和方向键都能前后左右移动。Enter 上升，Shift + Enter 下降。拖动滑杆或按 [ 和 ] 调速。手机左侧摇杆移动，右侧升降。','Drag to orbit or turn. Use WASD or the arrow keys to fly, Enter to climb and Shift + Enter to descend. Use the speed slider or [ and ]. On a phone use the left stick to move, the right buttons for altitude.'))
+ set('how',title('拖动画面环绕或转向，滚轮或双指缩放。WASD 和方向键都能前后左右移动。Enter 上升，Shift 下降。拖动滑杆或按 [ 和 ] 调速。手机左侧摇杆移动，右侧升降。','Drag to orbit or turn. Use WASD or the arrow keys to fly, Enter to climb and Shift to descend. Use the speed slider or [ and ]. On a phone use the left stick to move, the right buttons for altitude.'))
  set('license',title('模型改编自 SUSTech Campus Walk，© 2026 原项目贡献者。模型采用 CC BY-NC 4.0，浏览器代码采用 Apache 2.0。本次非商业课堂改编增加建筑环绕、选址联动和分区加载。地理数据 © OpenStreetMap 贡献者。非官方重建，仅供体验。','Adapted from SUSTech Campus Walk © 2026 contributors. Model CC BY-NC 4.0. Code Apache 2.0. Noncommercial teaching adaptation with orbit controls, grouped streaming and café selection. © OpenStreetMap contributors. Unofficial reconstruction.'))
 }
 function tip(str){
@@ -76,7 +76,7 @@ function tip(str){
  set('hint',str);show('hint',true);hidehint=setTimeout(()=>show('hint',false),4300)
 }
 function intro(){
- tip(mode==='orbit'?title('拖动环绕建筑，双指或滚轮缩放','Drag to orbit. Pinch or scroll to zoom.'):matchMedia('(pointer:coarse)').matches?title('摇杆移动，右侧升降，拖动转向','Move with the stick, use arrows for height, drag to turn.'):title('WASD 或方向键移动，Enter 上升，Shift + Enter 下降','WASD or arrows to fly. Enter to climb, Shift + Enter to descend.'))
+ tip(mode==='orbit'?title('拖动环绕建筑，双指或滚轮缩放','Drag to orbit. Pinch or scroll to zoom.'):matchMedia('(pointer:coarse)').matches?title('摇杆移动，右侧升降，拖动转向','Move with the stick, use arrows for height, drag to turn.'):title('WASD 或方向键移动，Enter 上升，Shift 下降','WASD or arrows to fly. Enter to climb, Shift to descend.'))
 }
 function queue(){
  if(!scheduled&&!paused){scheduled=true;requestAnimationFrame(render)}
@@ -125,8 +125,7 @@ function render(now){
  active=!!(active||pointer.size)
  scene.render(active)
  set('numbers',heading()+'°    '+Math.round(rig.y-27.55)+' m')
- if(rig.keys.has('ShiftLeft')||rig.keys.has('ShiftRight'))set('velocity',Math.round(rig.speed)+' m/s')
- else set('velocity',rig.cruise+' m/s')
+ set('velocity',rig.cruise+' m/s')
  if(active)queue()
 }
 function zoom(k){
@@ -192,16 +191,15 @@ window.addEventListener('keydown',e=>{
  if(e.key==='+'||e.key==='='){zoom(.85);return}
  if(e.key==='-'){zoom(1.16);return}
  if(!flightKeys.has(e.code))return
- if(e.key==='Shift'&&mode==='orbit')return
  e.preventDefault()
  fly();focus()
- if(e.shiftKey&&e.key!=='Shift'&&!rig.pressed('ShiftLeft','ShiftRight'))rig.keys.add('ShiftLeft')
  rig.keys.add(e.code)
  show('hint',false);queue()
 })
 window.addEventListener('keyup',e=>{
  rig.keys.delete(e.code)
- if(!e.shiftKey){rig.keys.delete('ShiftLeft');rig.keys.delete('ShiftRight')}
+ if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!rig.pressed('ShiftLeft','ShiftRight','KeyQ','KeyF','PageDown','KeyC')&&rig.lift>=0)rig.vy=Math.max(0,rig.vy)
+ if((e.code==='Enter'||e.code==='NumpadEnter')&&!rig.pressed('Enter','NumpadEnter','KeyE','Space','PageUp','KeyR')&&rig.lift<=0)rig.vy=Math.min(0,rig.vy)
  queue()
 })
 window.addEventListener('blur',halt)

@@ -156,7 +156,7 @@ function connect(s,{qa,stage,opts,RESOURCES,NOTICES,translate,modal,release,touc
 
  }
  for(const area of assets.links){
-   const a=document.createElement(area.url?.endsWith('credits.txt')?'a':'button')
+   const a=document.createElement((area.url?.endsWith('credits.txt')||area.url==='https://github.com/DevEason/campus-founder')?'a':'button')
    a.title=area.label;a.setAttribute('aria-label',area.label)
    Object.assign(a.style,{left:area.x+'px',top:area.y+'px',width:area.w+'px',height:area.h+'px'})
    if(a.tagName==='A'){a.href=area.url;a.target='_blank';a.rel='noopener'}

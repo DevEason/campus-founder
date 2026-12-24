@@ -31,7 +31,7 @@ function pick(tier){
  document.documentElement.dataset.tier=tier
  const script=document.createElement('script')
  script.type='module'
- script.src='./js/walk.js?v=cf2'
+ script.src='./js/walk.js?v=cf101'
  script.onerror=()=>{
    $('progress').textContent=tr('载入失败，点此重试','Could not load. Tap to retry.')
    $('percentage').textContent=''

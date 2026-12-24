@@ -60,8 +60,7 @@ export class Drone {
     this.reset();
   }
   get speed() {
-    const boost = this.pressed('ShiftLeft', 'ShiftRight') && !this.pressed('Enter','NumpadEnter');
-    return boost ? Math.min(165, this.cruise * 1.75) : this.cruise;
+    return this.cruise;
   }
   get pose() {
     return [this.x, this.y, this.z, wrap(this.yaw), this.pitch];
@@ -109,9 +108,9 @@ export class Drone {
     const f = this.forward + this.pressed('KeyW','ArrowUp') - this.pressed('KeyS','ArrowDown');
     const r = this.strafe + this.pressed('KeyD','ArrowRight') - this.pressed('KeyA','ArrowLeft');
     const u =
-      this.lift + this.pressed('Enter','NumpadEnter') * (this.pressed('ShiftLeft','ShiftRight') ? -1 : 1) +
-      this.pressed('KeyE', 'Space', 'PageUp', 'KeyR') -
-      this.pressed('KeyQ', 'KeyF', 'PageDown', 'KeyC');
+      this.lift +
+      this.pressed('Enter', 'NumpadEnter', 'KeyE', 'Space', 'PageUp', 'KeyR') -
+      this.pressed('ShiftLeft', 'ShiftRight', 'KeyQ', 'KeyF', 'PageDown', 'KeyC');
     // Limit the combined input, including simultaneous lift on the other stick.
     const lift = clamp(u, -1, 1) * 0.7;
     const k = this.speed / Math.max(1, Math.hypot(f, r, lift));

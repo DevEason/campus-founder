@@ -113,8 +113,8 @@ const en = {
   快速: 'Fast',
   '切换慢速、标准、快速': 'Change flight speed',
   '点缩略图前往推荐位置，拖动环视。': 'Choose a suggested starting point below. Drag to look around.',
-  'WASD 移动，Q 降 E 升，Shift 加速，滚轮缩放。':
-    'WASD to fly, Q/E to descend or climb, Shift to boost. Scroll to zoom.',
+  'WASD 移动，Enter 上升，Shift 下降，滚轮缩放。':
+    'WASD to fly. Enter to climb, Shift to descend. Scroll to zoom.',
   '左杆升降转向，右杆移动，双指缩放。':
     'Left stick to climb, descend or turn. Right stick to move. Pinch to zoom.',
   '点仪表切换速度，点太阳或月亮切换时段。':
